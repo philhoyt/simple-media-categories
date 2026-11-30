@@ -3,7 +3,7 @@
  * Plugin Name:       Simple Media Categories
  * Plugin URI:        https://github.com/philhoyt/simple-media-categories
  * Description:       Adds a hierarchical category taxonomy to the media library, with filters in the list and grid views, bulk tagging, and auto-tagging on upload.
- * Version:           1.3.2
+ * Version:           1.3.3
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Phil Hoyt
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SMC_VERSION', '1.3.2' );
+define( 'SMC_VERSION', '1.3.3' );
 define( 'SMC_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SMC_URL', plugin_dir_url( __FILE__ ) );
 

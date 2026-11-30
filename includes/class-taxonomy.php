@@ -425,15 +425,17 @@ class SMC_Taxonomy {
 	 * via the default handler at priority 10.
 	 */
 	public function save_attachment_compat() {
-		// Verify the same nonce core checks in its priority-10 handler. Bail
-		// non-fatally so the default handler can still send its own response.
-		if ( ! check_ajax_referer( 'save-attachment-compat', 'nonce', false ) ) {
-			return;
-		}
-
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Verified below.
 		$id = isset( $_REQUEST['id'] ) ? absint( $_REQUEST['id'] ) : 0;
 
 		if ( ! $id ) {
+			return;
+		}
+
+		// Verify the nonce core checks in its priority-10 handler: the media
+		// modal signs this request with the attachment's update-post_{id}
+		// nonce. Bail non-fatally so the default handler sends the response.
+		if ( ! check_ajax_referer( 'update-post_' . $id, 'nonce', false ) ) {
 			return;
 		}
 

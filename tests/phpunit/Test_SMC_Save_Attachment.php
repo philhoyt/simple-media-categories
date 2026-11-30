@@ -85,7 +85,7 @@ class Test_SMC_Save_Attachment extends WP_UnitTestCase {
 	public function test_user_without_capability_does_not_assign_terms(): void {
 		$subscriber = self::factory()->user->create( array( 'role' => 'subscriber' ) );
 		wp_set_current_user( $subscriber );
-		$_REQUEST['nonce'] = wp_create_nonce( 'save-attachment-compat' );
+		$_REQUEST['nonce'] = wp_create_nonce( 'update-post_' . $this->attachment );
 
 		$this->taxonomy->save_attachment_compat();
 
@@ -95,10 +95,25 @@ class Test_SMC_Save_Attachment extends WP_UnitTestCase {
 		);
 	}
 
-	public function test_valid_nonce_and_capability_assigns_terms(): void {
+	/**
+	 * The media modal signs compat saves with update-post_{id}. A nonce for
+	 * any other action, including the one this handler wrongly checked
+	 * before 1.3.3, must not save terms.
+	 */
+	public function test_nonce_for_another_action_does_not_assign_terms(): void {
 		$editor = self::factory()->user->create( array( 'role' => 'editor' ) );
 		wp_set_current_user( $editor );
 		$_REQUEST['nonce'] = wp_create_nonce( 'save-attachment-compat' );
+
+		$this->taxonomy->save_attachment_compat();
+
+		$this->assertEmpty( wp_get_object_terms( $this->attachment, 'media_category' ) );
+	}
+
+	public function test_valid_nonce_and_capability_assigns_terms(): void {
+		$editor = self::factory()->user->create( array( 'role' => 'editor' ) );
+		wp_set_current_user( $editor );
+		$_REQUEST['nonce'] = wp_create_nonce( 'update-post_' . $this->attachment );
 
 		$this->taxonomy->save_attachment_compat();
 

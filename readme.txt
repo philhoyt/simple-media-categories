@@ -2,8 +2,8 @@
 Contributors: philhoyt
 Tags: media, categories, taxonomy, attachments
 Requires at least: 6.3
-Tested up to: 7.1
-Stable tag: 1.3.2
+Tested up to: 7.2
+Stable tag: 1.3.3
 Requires PHP: 7.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -54,6 +54,10 @@ No. There are no templates, shortcodes, or blocks. The taxonomy is for organisin
 The terms and assignments stay in the database. Only the plugin's own settings option is removed.
 
 == Changelog ==
+
+= 1.3.3 =
+* Fixed category changes in the Attachment details panel not saving. Ticking or unticking a category there now sticks.
+* Tested up to WordPress 7.2.
 
 = 1.3.2 =
 * Fixed dashboard updates failing with "PCLZIP_ERR_BAD_FORMAT" because the plugin downloaded the release's readme.txt instead of its zip. Sites on 1.3.1 or older need to install this version once by uploading the zip; later updates work from the dashboard.
